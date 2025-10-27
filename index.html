@@ -1,13 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="index.js"></script>
-</head>
-<body>
-    <h1>API-Genomgång</h1>
-    <ul id="todos"></ul>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>E-sport-turnering</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>E-sport-turnering</h1>
+    <!-- Välj lag med radio buttons -->
+    <div class="team-select">
+      <label>
+        <input type="radio" name="team" value="A">
+        Team A
+      </label>
+      <label>
+        <input type="radio" name="team" value="B">
+        Team B
+      </label>
+    </div>
+
+    <br>
+
+    <input type="text" id="teamNameInput">
+    <button id="changeName">Change Team Name</button>
+
+    <br>
+    <br>
+
+    <!-- Knapp för att lägga till slumpmässig spelare -->
+    <button id="addPlayer">Add Player</button>
+
+    <br>
+    <br>
+
+    <div class="teams">
+      <div class="team">
+        <h2 id="teamAName">Lag A</h2>
+        <ul id="teamAList"></ul>
+      </div>
+
+      <div class="team">
+        <h2 id="teamBName">Lag B</h2>
+        <ul id="teamBList"></ul>
+      </div>
+    </div>
+  </body>
 </html>

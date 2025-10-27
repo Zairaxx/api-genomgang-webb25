@@ -1,40 +1,35 @@
-//Then / Promise-kedja
+// Add player button
+let addPlayer = document.querySelector("#addPlayer");
 
-//Alternativ 1
-// fetch('https://jsonplaceholder.typicode.com/todos/1')
-// .then((response) => response.json())
-// .then((data) => console.log(data));
+// Team Name Input
+let teamNameInput = document.querySelector("#teamNameInput");
 
+//Change Team Name-button
+let changeNameBtn = document.querySelector("#changeName");
 
-let getData = async () => {
+changeNameBtn.addEventListener("click", () => {
+    let currentTeam = document.querySelector("[name='team']:checked");
+    document.querySelector(`h2#team${currentTeam.value}Name`).innerText = teamNameInput.value;
+})
 
-    try {
-        let response = await fetch('https://jsonplaceholder.typicode.com/todos/');
+addPlayer.addEventListener("click", async () => {
+    let currentTeam = document.querySelector("[name='team']:checked");
+    console.log(document.querySelector(`ul#team${currentTeam.value}List`).children.length);
+    if(document.querySelector(`ul#team${currentTeam.value}List`).children.length < 5){
+    
+        //Hämtar användare
+        let response = await fetch("https://randomuser.me/api");
         let data = await response.json();
+        let user = data.results[0];
 
-        let todos = document.querySelector("#todos");
+        //Skapa ett list-item
+        let li = document.createElement("li");
+        li.innerText = user.login.username;
 
-        data.forEach(todo => {
-            let li = document.createElement("li");
-            li.innerText = todo.title;
-            todos.append(li);
-        })
-    } catch(err) {
-        alert("Något gick fel! Kunde inte visa ut data." + err);
+        //Lägg till i laglistan
+        document.querySelector(`#team${currentTeam.value}List`).append(li);
+        
+    } else {
+        alert("Maxgräns nådd!")
     }
-
-}
-
-getData();
-
-// console.log(data);
-
-//Asynkron Javascript
-
-
-
-
-
-// fetch('https://jsonplaceholder.typicode.com/todos/1')
-//       .then(response => response.json())
-//       .then(json => console.log(json))
+})

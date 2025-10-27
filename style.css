@@ -1,0 +1,10 @@
+.teams {
+    width:900px;
+    display:flex;
+    justify-content: center;
+}
+
+.team {
+    border:2px solid black;
+    width:50%;
+}
